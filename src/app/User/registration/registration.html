@@ -1,0 +1,58 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+    <h2>User Registration Form</h2>
+
+    <Label><strong><i class="fa-solid fa-user icon"></i>Name</strong></Label>
+    <input type="text" placeholder="Enter your Name" formControlName="name">
+    <small *ngIf="registrationForm.get('name')?.touched && registrationForm.get('name')?.hasError('required')">Name
+        is required</small>
+    <small *ngIf="registrationForm.get('name')?.touched && registrationForm.get('name')?.hasError('minlength')">Name
+        must be atleast 3 characters</small>
+
+    <label for=""><strong><i class="fa-solid fa-envelope icon"></i>Email</strong></label>
+    <input type="email" placeholder="Enter your Email" formControlName="email">
+    <small *ngIf="registrationForm.get('email')?.touched && registrationForm.get('email')?.hasError('required')">Email
+        is required
+    </small>
+    <small *ngIf="registrationForm.get('email')?.touched && registrationForm.get('email')?.hasError('email')">Please
+        enter a valid email</small>
+
+    <Label><strong><i class="fa-solid fa-lock icon"></i>Password</strong></Label>
+    <input type="password" placeholder="Enter your Password" formControlName="password">
+    <small
+        *ngIf="registrationForm.get('password')?.touched && registrationForm.get('password')?.hasError('required')">Password
+        is required</small>
+    <small
+        *ngIf="registrationForm.get('password')?.touched && registrationForm.get('password')?.hasError('minlength')">Password
+        must be atleast 8 characters</small>
+    <small
+        *ngIf="registrationForm.get('password')?.touched && registrationForm.get('password')?.hasError('maxlength')">Password
+        should not exceed 12 characters</small>
+
+    <label for="confirmPassword">
+        <i class="fa fa-solid fa-lock icon"></i>
+        <strong>Re-enter Password</strong>
+    </label>
+    <input type="password" placeholder="Re-enter your Password" formControlName="confirmPassword" id="confirmPassword" [ngClass]="{'ng-invalid': registrationForm.hasError('mismatch') && registrationForm.get('confirmPassword')?.touched}">
+
+    <small
+        *ngIf="registrationForm.get('confirmPassword')?.touched && registrationForm.get('confirmPassword')?.hasError('required')">
+        Re-enter Password is required
+    </small>
+
+    <small *ngIf="registrationForm.get('confirmPassword')?.touched && registrationForm.hasError('mismatch')">
+        Passwords must match.
+    </small>
+
+    <button type="submit">Submit</button>
+
+    <!-- <div
+            *ngIf="userData && registrationForm.get('password') && registrationForm.get('email') && registrationForm.get('name') ">
+            <h3>User data</h3>
+            <p><b>Name:</b>{{userData.name}}</p>
+            <p><b>Email:</b>{{userData.email}}</p>
+            <p><b>Password:</b>{{userData.password}}</p>
+    </div> -->
+</form>
