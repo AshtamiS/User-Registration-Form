@@ -32,37 +32,30 @@ passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
 const password = control.get('password');
 const confirmPassword = control.get('confirmPassword');
 
-// Return null if controls don't exist or they haven't been touched yet
 if (!password || !confirmPassword) {
 return null;
 }
 
-// Return null if the fields match
 if (password.value === confirmPassword.value) {
-// If they were mismatched before, clear the error
 if (confirmPassword.errors && confirmPassword.errors['mismatch']) {
 delete confirmPassword.errors['mismatch'];
 confirmPassword.updateValueAndValidity({ emitEvent: false });
 }
 return null;
 }
-
-// If they don't match, set the 'mismatch' error on the parent group (and optionally on confirmPassword)
 return { mismatch: true };
 }
 
 
   onSubmit() {
-    //  check if the form is valid
-    if (this.registrationForm.invalid) {           // If invalid, touch all fields to show error messages
+    if (this.registrationForm.invalid) {           
       this.registrationForm.markAllAsTouched();
       return;
-    }                                              // If valid, proceed
+    }                                            
     this.userData = this.registrationForm.value;
     console.log('Registration Data:', this.userData);
-    //Navigate to the dashboard
     this.router.navigate(['/dashboard'], {
-      state: {                                       // pass data without putting it in the URL
+      state: {                                      
         userDetails: this.userData,
       },
     });

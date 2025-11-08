@@ -1,5 +1,4 @@
-
- :host {
+:host {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -40,42 +39,45 @@ input[type="password"]:focus {
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
-button  {
-      display: inline-block;
-      width: 100%;
-      margin-top: 25px;
-      padding: 10px 25px;
-      background: linear-gradient(90deg, #667eea, #764ba2);
-      border: none;
-      color: #fff;
-      border-radius: 25px;
-      cursor: pointer;
-      text-decoration: none;
-      font-weight: 500;
-      transition: 0.3s;
-    }
+button {
+    display: inline-block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 10px 25px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border: none;
+    color: #fff;
+    border-radius: 25px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
 
-    button:hover {
-      background: linear-gradient(90deg, #6a11cb, #2575fc);
-      transform: translateY(-2px);
-    }
+button:hover {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    transform: translateY(-2px);
+}
 
 input.ng-invalid.ng-touched {
-    border-color: #ef4444; /* Red border for invalid fields */
+    border-color: #ef4444;
+    
 }
 
 input.ng-invalid.ng-touched:focus {
     box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
-    /* Soft red glow */
+    
 }
-small{
+
+small {
     color: #ff0000;
     display: block;
     margin-top: -0.5rem;
     margin-bottom: 0.5rem;
-   
+
 }
-.icon{
-      margin-right: 10px;
-      color: #808b8d;
-    }
+
+.icon {
+    margin-right: 10px;
+    color: #808b8d;
+}
